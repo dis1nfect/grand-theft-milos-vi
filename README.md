@@ -6,6 +6,8 @@ An add-on for [larp](https://github.com/larpcity/larp): the **Milosity** mod men
 
 Nothing here contains game files. You need your own copy of the game.
 
+**Step-by-step install guide: https://dis1nfect.github.io/grand-theft-milos-vi/**
+
 ## Install
 
 1. Download **`GrandTheftMilosVI-Setup.cmd`** from the [latest release](../../releases/latest).

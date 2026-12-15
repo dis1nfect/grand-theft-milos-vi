@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Grand Theft Milos VI</title>
+<meta name="claude:search" content="A step-by-step install guide for Grand Theft Milos VI, an add-on for the larp layer with the Milosity mod menu. It walks through downloading one setup file, picking the game folder, the first start and updates, with fixes for common problems. Styled like a sunset poster with palm trees over the sea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ea,#10171f);--ink:light-dark(#1d1420,#f3ece4);--soft:light-dark(#6b5a62,#b9aeb0);--card:light-dark(#ffffff,#18222c);--line:light-dark(#f0dcc8,#263340);--pink:#ff3d7f;--orange:#ff9a3d;--sea:#0c6b7a;--deep:#0b2c36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:18px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+code{font:14.5px/1.5 Consolas,ui-monospace,monospace;background:light-dark(#fde7d3,#22303c);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(#ff7a59 0%,#ff4f86 42%,#7d2b78 100%);overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(44px,7.4vw,84px);text-shadow:0 3px 0 #5b1650}
+.hero .lead{font-size:18px;margin:16px 0 22px;color:#fff3f6}
+.hero .copy{padding-bottom:clamp(28px,5vw,60px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:#fff;color:#8a1d55;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #5b1650}
+.btn:hover{background:#fff3c9}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd24d;outline-offset:3px}
+.note{font-size:14px;color:#ffe6ee;margin-top:12px}
+.hero svg{display:block;width:100%;height:auto}
+
+/* needs */
+.needs{background:var(--deep);color:#eaf6f4}
+.needs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px 28px}
+.needs b{display:block;font-size:17px;color:#ffb36b;margin-bottom:2px}
+.needs p{font-size:15px;color:#bfe0dc;margin:0}
+
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{flex:none;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--line)}
+@media(max-width:900px){nav.scroll{position:static}}
+
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ol.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;font:28px/1 Anton,Impact,sans-serif}
+li.nv .num{background:#3f9b2e}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e3f4dc;color:#2a6b1d;margin-left:6px;vertical-align:2px}
+.say{border-left:3px solid var(--orange);padding:6px 12px;margin:10px 0;background:light-dark(#fff1e2,#1f2a33);border-radius:0 8px 8px 0;font-size:15px}
+.cmd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.cmd pre{flex:1 1 260px;margin:0;padding:12px 14px;border-radius:10px;background:#0f1a22;color:#e9f3f1;font:14.5px/1.5 Consolas,ui-monospace,monospace}
+.cmd button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--sea);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+
+/* game */
+.game{background:light-dark(#ffe9d6,#16212b)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.key{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line)}
+kbd{flex:none;min-width:58px;text-align:center;padding:8px 10px;border-radius:9px;background:#1d1420;color:#fff;font:700 15px Inter,sans-serif;box-shadow:0 3px 0 var(--pink)}
+.key span{font-size:15px}
+
+/* update */
+.update{background:var(--sea);color:#f1fbfa}
+.update .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.update h2{color:#fff}
+.update code{background:#0a4f5b;color:#fff}
+.file{display:flex;gap:16px;align-items:center;background:#0a4f5b;border-radius:16px;padding:18px}
+.file svg{flex:none}
+.file b{display:block;font-size:18px}
+.file span{font-size:14px;color:#bfe7e2}
+
+/* fixes */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;font-size:16.5px}
+details p{font-size:15.5px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer p{max-width:none}
+
+@media(max-width:760px){.hero .wrap,.update .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:260px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Install Grand Theft Milos VI</h1>
+      <p class="lead">One setup file installs larp and the Milosity mod menu. After that, one double-click keeps you updated. About 10 minutes of clicking, then the game builds its shaders once.</p>
+      <a class="btn" href="https://github.com/dis1nfect/grand-theft-milos-vi/releases/latest/download/GrandTheftMilosVI-Setup.cmd">Download GrandTheftMilosVI-Setup.cmd</a>
+      <p class="note">From the <a href="https://github.com/dis1nfect/grand-theft-milos-vi/releases/latest">latest release on GitHub</a>. It's a small text file: open it in Notepad if you want to see what it does.</p>
+    </div>
+    <svg viewBox="0 0 600 420" role="img" aria-label="A sunset over the sea with palm trees">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8a97"/><stop offset="1" stop-color="#0b2c36"/></linearGradient>
+        <clipPath id="above"><rect x="0" y="0" width="600" height="300"/></clipPath>
+      </defs>
+      <g clip-path="url(#above)">
+        <circle cx="330" cy="285" r="150" fill="url(#sun)"/>
+        <g fill="#ff4f86" opacity=".9"><rect x="150" y="220" width="360" height="9"/><rect x="150" y="246" width="360" height="12"/><rect x="150" y="272" width="360" height="16"/></g>
+      </g>
+      <path d="M0 300 C120 286 220 304 330 296 S520 288 600 298 V300 H0Z" fill="#6c2a6e"/>
+      <path d="M40 300 q40 -22 90 -10 q30 -26 70 -4 q20 -10 40 14Z" fill="#5a2160"/>
+      <rect x="0" y="298" width="600" height="122" fill="url(#sea)"/>
+      <g fill="#ffd27a" opacity=".55"><rect x="270" y="312" width="120" height="4" rx="2"/><rect x="290" y="328" width="80" height="4" rx="2"/><rect x="305" y="345" width="50" height="3" rx="2"/></g>
+      <g fill="#2a0f2e">
+        <path d="M500 420 C506 340 512 260 532 170 L540 172 C522 262 518 340 516 420Z"/>
+        <path d="M536 170 c-40 -30 -96 -26 -120 2 c40 -10 80 -6 120 0Z"/>
+        <path d="M536 170 c-14 -44 -60 -66 -96 -56 c40 8 70 28 96 56Z"/>
+        <path d="M536 170 c20 -46 64 -60 92 -44 c-40 0 -66 18 -92 44Z"/>
+        <path d="M536 170 c44 -14 86 6 98 36 c-30 -22 -62 -30 -98 -36Z"/>
+        <path d="M536 170 c-8 32 -36 62 -66 72 c22 -24 44 -48 66 -72Z"/>
+        <path d="M70 420 C66 360 58 300 44 236 L51 234 C66 298 76 360 82 420Z"/>
+        <path d="M48 236 c26 -26 70 -26 88 -4 c-30 -8 -58 -6 -88 4Z"/>
+        <path d="M48 236 c-6 -38 -42 -52 -70 -40 c30 4 52 18 70 40Z"/>
+        <path d="M48 236 c30 -10 62 4 72 28 c-22 -16 -46 -22 -72 -28Z"/>
+        <path d="M48 236 c-30 4 -50 30 -52 56 c12 -22 30 -40 52 -56Z"/>
+        <path d="M0 420 V392 C120 384 240 400 360 396 S540 388 600 394 V420Z"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band needs" aria-label="What you need">
+  <div class="wrap">
+    <div><b>Windows 10 or 11</b><p>The setup is a Windows file. No admin rights needed, except for one optional NVIDIA step.</p></div>
+    <div><b>Your own copy of the game</b><p>Nothing here contains game files. You point larp at your own game folder.</p></div>
+    <div><b>Graphics card</b><p>NVIDIA gets everything. AMD Radeon or Intel Arc get the Milosity menu on plain larp, without the Milos title, icon and Discord status.</p></div>
+    <div><b>Time for the first start</b><p>The very first start builds larp's shader cache: 30 to 60 minutes. After that it starts quickly.</p></div>
+  </div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#install">Install</a><a href="#play">In the game</a><a href="#update">Updates</a><a href="#help">If something goes wrong</a>
+</nav>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2>Install it</h2>
+    <ol class="steps">
+      <li><div class="num">1</div><div>
+        <h3>Download the setup file</h3>
+        <p>Click the download button above. If your browser says the file "isn't commonly downloaded", choose <b>Keep</b>.</p>
+      </div></li>
+      <li><div class="num">2</div><div>
+        <h3>Double-click it</h3>
+        <p>If Windows warns you, click <b>Run</b>, or <b>More info</b> and then <b>Run anyway</b>. A black window opens and does the rest.</p>
+        <div class="say">No Larp folder found: a new one gets made. Where? Enter for C:\Users\you\Desktop\Larp</div>
+        <p>Press <b>Enter</b> to put it on your Desktop, or type another folder. Already have larp? Close the window and drag your <code>Larp</code> folder onto the setup file instead: it updates that folder and keeps your saves.</p>
+      </div></li>
+      <li><div class="num">3</div><div>
+        <h3>Let it download</h3>
+        <p>It downloads larp (about 130 MB) from larp's official GitHub page and the Milos add-on (about 9 MB), checks that both arrived complete, and installs them.</p>
+      </div></li>
+      <li><div class="num">4</div><div>
+        <h3>Show larp where your game is</h3>
+        <div class="say">Pick the game folder now? (y/n)</div>
+        <p>Type <b>y</b> and press Enter. In the window that opens, pick the folder with the game's <code>.exe</code> in it. You can also do this later by running <code>configure.cmd</code> in the Larp folder.</p>
+      </div></li>
+      <li class="nv"><div class="num">5</div><div>
+        <h3>Raise the shader heap <span class="tag">NVIDIA only, once</span></h3>
+        <p>This prevents a common crash. Open the Start menu, type <b>PowerShell</b>, right-click it and choose <b>Run as administrator</b>. Paste this and press Enter (change the path if your Larp folder isn't on the Desktop):</p>
+        <div class="cmd"><pre id="nvcmd">cd "$env:USERPROFILE\Desktop\Larp\bin"; .\larp.exe nv-profile --mb 2048</pre><button type="button" id="copy">Copy</button></div>
+      </div></li>
+      <li><div class="num">6</div><div>
+        <h3>Start the game</h3>
+        <p>In the Larp folder, double-click <code>series-s.cmd</code> (best for cards with 6 to 12 GB of graphics memory) or <code>series-x.cmd</code> (more detail, needs a stronger card).</p>
+        <p><b>The first start is slow on purpose:</b> larp builds its shader cache, 30 to 60 minutes on the landing screen with a progress bar at the top. Don't close it. Later starts are quick. When it reaches the grey screen, press <b>Enter</b> (or <b>A</b> / <b>Start</b> on a controller).</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band game" id="play">
+  <div class="wrap">
+    <h2>In the game</h2>
+    <p>Once the game has loaded, these are the keys you need:</p>
+    <div class="keys">
+      <div class="key"><kbd>F5</kbd><span>Opens and closes the Milosity menu. Controller: <b>RB + d-pad left</b>.</span></div>
+      <div class="key"><kbd>↑ ↓</kbd><span>Move through the menu. <b>Enter</b> picks, <b>Backspace</b> goes back, <b>← →</b> change a value.</span></div>
+      <div class="key"><kbd>F10</kbd><span>larp's own settings: frame generation, upscaler, Reflex and more. Changes apply at once.</span></div>
+      <div class="key"><kbd>F6</kbd><span>Lets the mouse out of the game window.</span></div>
+      <div class="key"><kbd>F7</kbd><span>larp's first-person view.</span></div>
+      <div class="key"><kbd>F9</kbd><span>larp's performance panel.</span></div>
+    </div>
+    <p style="margin-top:16px">All Milosity keys can be changed in the menu under Menu Settings &gt; Hotkeys.</p>
+  </div>
+</section>
+
+<section class="band update" id="update">
+  <div class="wrap">
+    <div>
+      <h2>Updates: one double-click</h2>
+      <p>Close the game, then double-click <code>UPDATE-MILOS.cmd</code> in your Larp folder. It installs the newest Grand Theft Milos VI release, and a new larp version too when that release needs one.</p>
+      <p>Your saves, settings, shader cache, game folder, key bindings and Milosity outfits all stay. If nothing is new, it says "Up to date".</p>
+      <p>Don't update with larp's own zips: they put the plain larp.exe back. The menu would still work, but the Milos title, icon and Discord status would be gone until you run UPDATE-MILOS.cmd again.</p>
+    </div>
+    <div class="file">
+      <svg width="56" height="68" viewBox="0 0 56 68" aria-hidden="true"><path d="M4 2h34l14 14v48a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><path d="M38 2v12a2 2 0 0 0 2 2h12" fill="#bfe7e2"/><path d="M12 30h26M12 38h30M12 46h20" stroke="#0c6b7a" stroke-width="4" stroke-linecap="round"/></svg>
+      <div><b>UPDATE-MILOS.cmd</b><span>In your Larp folder, next to series-s.cmd</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="help">
+  <div class="wrap">
+    <h2>If something goes wrong</h2>
+    <details><summary>Windows Defender or my antivirus removed larp.exe</summary>
+      <p>larp isn't signed, so antivirus programs sometimes flag it. Run <code>UPDATE-MILOS.cmd</code> again to get it back. To stop it from happening, right-click <code>2b-Optional-Defender-Exclusion-RunAsAdmin.bat</code> in the Larp folder and choose <b>Run as administrator</b>.</p></details>
+    <details><summary>The setup says "STOPPED: larp is running"</summary>
+      <p>Close the game completely, then run the setup or UPDATE-MILOS.cmd again.</p></details>
+    <details><summary>The setup can't download anything</summary>
+      <p>Check your internet connection and try again in a few minutes. GitHub limits how often one connection can ask for updates (60 times an hour), so running it many times in a row can be refused for a while.</p></details>
+    <details><summary>The game crashes at the start (NVIDIA)</summary>
+      <p>Do step 5 (the shader heap) if you skipped it. If it still crashes, try <code>series-s.cmd</code>, which needs less graphics memory.</p></details>
+    <details><summary>The first start seems stuck</summary>
+      <p>As long as the progress bar at the top keeps moving, it's working: the first start can take up to an hour. Closing it halfway only means it has more to do next time.</p></details>
+    <details><summary>F5 does nothing</summary>
+      <p>Wait until the game has fully loaded. If the menu still doesn't open, check that <code>bin\xinput1_4.dll</code> and <code>mods\Kerosene.asi</code> are in the Larp folder; if one is missing (antivirus), run UPDATE-MILOS.cmd again. The menu key can also be changed in Milosity under Menu Settings &gt; Hotkeys.</p></details>
+    <details><summary>No "Grand Theft Milos VI" status on Discord</summary>
+      <p>The Discord desktop app has to be running, and activity sharing on: in Discord's settings under Activity Privacy, turn on sharing your activity. AMD and Intel Arc cards don't get the Discord status.</p></details>
+    <details><summary>I want my Discord status off</summary>
+      <p>Open <code>milos\user.milos.ps1</code> in the Larp folder with Notepad and change the line with <code>LARP_DISCORD_APP_ID</code> to <code>$env:LARP_DISCORD_APP_ID = ''</code>.</p></details>
+    <details><summary>I want to remove it</summary>
+      <p>Delete <code>mods\Kerosene.asi</code> to switch the menu off. For the plain larp.exe back, replace <code>bin\larp.exe</code> with <code>bin\larp-before-milos.exe</code> (rename it). Deleting the whole Larp folder removes everything, including saves made in it.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p>Grand Theft Milos VI is an add-on for <a href="https://github.com/larpcity/larp">larp</a> (GPL-3.0). Milosity is based on <a href="https://github.com/ACDevkit/Kerosene">Kerosene</a> (MIT), running on ViceHook (MIT). Offline story mode only. Source and releases: <a href="https://github.com/dis1nfect/grand-theft-milos-vi">github.com/dis1nfect/grand-theft-milos-vi</a>.</p>
+</footer>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('nvcmd').textContent); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select and copy it'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
