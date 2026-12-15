@@ -1,6 +1,6 @@
 # Grand Theft Milos VI
 
-An add-on for [larp](https://github.com/larpcity/larp): the **Milosity** mod menu (a renamed
+An add-on for [larp](https://git.larpcity.xyz/larpcity/larp): the **Milosity** mod menu (a renamed
 [Kerosene](https://github.com/ACDevkit/Kerosene) with extras) and the **Milos larp build** (window title
 "Grand Theft Milos VI", its own icon, and a Discord status showing the area you're in).
 
@@ -12,7 +12,7 @@ Nothing here contains game files. You need your own copy of the game.
 
 1. Download **`GrandTheftMilosVI-Setup.cmd`** from the [latest release](../../releases/latest).
 2. Double-click it. It installs the official larp version the release is made for (downloaded from
-   [larpcity/larp](https://github.com/larpcity/larp/releases), SHA-256 checked) and this add-on, then helps you
+   [LarpCity's server](https://git.larpcity.xyz/larpcity/larp/releases), SHA-256 checked) and this add-on, then helps you
    point larp at your game folder.
    Already have larp? Drag your `Larp` folder onto the file instead.
 3. Start `series-s.cmd` or `series-x.cmd` in the Larp folder. In game, **F5** opens Milosity
